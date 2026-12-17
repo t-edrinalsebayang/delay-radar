@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Append-only bronze tables written by extract-load (one snapshot per run).
+    schema: "{{ env_var('CLICKHOUSE_DATABASE') }}"
+    tables:
+      - name: flights
+        description: One row per active flight per snapshot, flattened from Aviationstack /flights.
+      - name: airports
+        description: Distinct airports seen in the flights payload, one row per snapshot.
+      - name: airlines
+        description: Distinct airlines seen in the flights payload, one row per snapshot.

@@ -1,0 +1,20 @@
+name: delay_radar_transformation
+version: "1.0.0"
+config-version: 2
+profile: delay_radar_transformation
+
+model-paths: ["models"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # A departure counts as delayed at or above this many minutes (US DOT convention).
+  delay_threshold_minutes: 15
+
+models:
+  delay_radar_transformation:
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table

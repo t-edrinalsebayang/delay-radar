@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: silver_dim_airlines
+    columns:
+      - name: airline_iata
+        data_tests: [not_null, unique]
+
+  - name: silver_dim_airports
+    columns:
+      - name: airport_iata
+        data_tests: [not_null, unique]
+
+  - name: silver_fct_flights
+    columns:
+      - name: flight_key
+        data_tests: [not_null, unique]
+      - name: flight_date
+        data_tests: [not_null]
+      - name: departure_airport_iata
+        data_tests: [not_null]

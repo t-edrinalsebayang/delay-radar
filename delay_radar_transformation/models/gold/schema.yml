@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: gold_fct_airline_ontime_performance
+    columns:
+      - name: flight_date
+        data_tests: [not_null]
+      - name: airline_iata
+        data_tests: [not_null]
+
+  - name: gold_fct_departure_delays_by_hour
+    columns:
+      - name: flight_date
+        data_tests: [not_null]
+      - name: scheduled_hour_wib
+        data_tests: [not_null]
+
+  - name: gold_fct_airport_departure_performance
+    columns:
+      - name: flight_date
+        data_tests: [not_null]
+      - name: departure_airport_iata
+        data_tests: [not_null]
